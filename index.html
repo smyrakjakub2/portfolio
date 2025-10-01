@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Portfolio </title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin:0;
+            padding:0;
+            background:#f4f4f4;
+            color:#333;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            background:#121212;
+            color:#eee;
+        }
+
+        header{
+            background:#333;
+            color:#fff;
+            padding:20px;
+        }
+        header h1{
+            margin:0;
+            padding: 20px;
+        }
+        nav{
+            padding-left: 20px;
+        }
+        nav a{
+            color:#fff;
+            margin-right:15px; 
+            font-weight: bold;
+        }
+        a{
+            text-decoration: none;
+        }
+
+        .container{
+            max-width:900px; 
+            margin:20px auto; 
+            padding:0 15px;
+        }
+        .card{
+            background:#fff;
+            padding:20px; 
+            border-radius:8px; 
+            margin-bottom:20px; 
+            box-shadow:0 2px 5px rgba(0,0,0,0.1);
+            line-height: 25px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer{
+            text-align:center;
+            padding:2px; 
+            background:#333; 
+            color:#fff; 
+            margin-top:30px;
+        }
+
+        /* link styl */
+        a {
+            color: #000;
+            background:
+                linear-gradient(
+                to right,
+                rgba(100, 200, 200, 1),
+                rgba(100, 200, 200, 1)
+                ),
+                linear-gradient(
+                to right,
+                rgba(255, 0, 0, 1),
+                rgba(255, 0, 180, 1),
+                rgba(0, 100, 200, 1)
+                );
+            background-size: 100% 3px, 0 3px;
+            background-position: 100% 100%, 0 100%;
+            background-repeat: no-repeat;
+            transition: background-size 400ms;
+        }
+        a:hover {
+            background-size: 0 3px, 100% 3px;
+        }
+
+        /* przycisk kopiuj */
+        #copyBtn {
+            font-family: "Open Sans", sans-serif;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-decoration: none;
+            text-transform: uppercase;
+            color: #000;
+            cursor: pointer;
+            border: 3px solid;
+            padding: 0.25em 0.5em;
+            box-shadow: 1px 1px 0px 0px, 2px 2px 0px 0px, 3px 3px 0px 0px, 4px 4px 0px 0px, 5px 5px 0px 0px;
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+            margin-left: 20px;
+        }
+
+        /* czcionka */
+        h1,h2, footer {
+            font-family: Gill Sans, Verdana;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        /* tło geometryczne */
+        .container1 {
+          width: 100%;
+          min-height: 100vh;
+          background: linear-gradient(
+              30deg,
+              #111111 12%,
+              transparent 12.5%,
+              transparent 87%,
+              #111111 87.5%,
+              #111111
+            ),
+            linear-gradient(
+              150deg,
+              #111111 12%,
+              transparent 12.5%,
+              transparent 87%,
+              #111111 87.5%,
+              #111111
+            ),
+            linear-gradient(
+              30deg,
+              #111111 12%,
+              transparent 12.5%,
+              transparent 87%,
+              #111111 87.5%,
+              #111111
+            ),
+            linear-gradient(
+              150deg,
+              #111111 12%,
+              transparent 12.5%,
+              transparent 87%,
+              #111111 87.5%,
+              #111111
+            ),
+            linear-gradient(
+              60deg,
+              #77777777 25%,
+              transparent 25.5%,
+              transparent 75%,
+              #77777777 75%,
+              #77777777
+            ),
+            linear-gradient(
+              60deg,
+              #77777777 25%,
+              transparent 25.5%,
+              transparent 75%,
+              #77777777 75%,
+              #77777777
+            );
+          background-position:
+            0 0,
+            0 0,
+            40px 70px,
+            40px 70px,
+            0 0,
+            40px 70px;
+          background-color: #000000;
+          background-size: 80px 140px;
+          box-shadow: inset 0 0 100px rgba(255, 215, 0, 0.1);
+        }
+
+        /* pasek postępu scrolla */
+        #progressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            width: 0%;
+            z-index: 1000;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 0, 0, 1),
+                rgba(255, 0, 180, 1),
+                rgba(0, 100, 200, 1)
+            );
+            background-size: 200% 100%;
+            animation: gradientMove 3s linear infinite;
+            transition: width 0.1s ease;
+        }
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        /* paski umiejętności */
+        .skill {
+            margin: 10px 0;
+        }
+        .skill-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .skill-bar {
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 18px;
+        }
+        .skill-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 0, 0, 1),
+                rgba(255, 0, 180, 1),
+                rgba(0, 100, 200, 1)
+            );
+            background-size: 200% 100%;
+            animation: gradientMove 3s linear infinite;
+            transition: width 1.2s ease;
+        }
+        .skill-fill.show {
+            width: var(--level);
+        }
+
+        /* ikony kontakt */
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .contact-item span.icon {
+            font-size: 20px;
+            margin-right: 8px;
+        }
+
+        #logo {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, red, blue, purple);
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            z-index: 1001;
+        }
+
+        /* animacja cube */
+        #byebyecube {
+            width: 60px;
+            height: 60px;
+            position: fixed;
+            top: 30px;
+            right: 60px;
+            background: linear-gradient(45deg, red, #ff00b4, #0064c8);
+            transform-style: preserve-3d;
+            animation: cube-drop 2s infinite alternate linear, gradient-move 3s linear infinite;
+            border-radius: 5px;
+            border: 5px solid white;
+            z-index: 1001;
+            background-size: 200% 200%;
+        }
+
+        @keyframes cube-drop {
+            0%   { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+            50%  { transform: translateY(15px) rotateX(180deg) rotateY(180deg); }
+            100% { transform: translateY(0) rotateX(360deg) rotateY(360deg); }
+        }
+
+        @keyframes gradient-move {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+    }
+    </style>
+</head>
+
+<body>
+    
+    <div id="progressBar"></div>
+
+    <div class="container1">
+        <header>
+            <h1>Smyrak Jakub</h1>
+            <nav>
+                <a href="#projects">Projekty</a>
+                <a href="#about">O mnie</a>
+                <a href="#contact">Kontakt</a>
+            </nav>
+            <div id="byebyecube"></div>
+        </header>
+
+        <div class="container">
+            <section id="projects" class="card projects">
+                <h2>Wybrane projekty</h2>
+                <article>
+                    <h3>Projekt A</h3>
+                    <p>Opis projektu </p>
+                    <a href="#">Kliknij link</a>
+                </article>
+                <article>
+                    <h3>Projekt B</h3>
+                    <p>Opis projektu </p>
+                    <a href="#">Kliknij link</a>
+                </article>
+                <article>
+                    <h3>Projekt C</h3>
+                    <p>Opis projektu </p>
+                    <a href="#">Kliknij link</a>
+                </article>
+                <article>
+                    <h3>Projekt D</h3>
+                    <p>Opis projektu </p>
+                    <a href="#">Kliknij link</a>
+                </article>
+            </section>
+
+            <section id="about" class="card">
+                <h2>O mnie</h2>
+                <p>Nazywam się Jakub Smyrak, moją pasją jest gotowanie. Jestem absolwentem technikum o profilu programistyczny. Posiadam kwalifikację INF03 oraz INF04. Ponadto doświadczenie zdobyte poprzez rozwój własny, a także praktykę zawodową.</p>
+                
+                <div class="skill">
+                    <div class="skill-name">HTML</div>
+                    <div class="skill-bar"><div class="skill-fill" style="--level:85%;"></div></div>
+                </div>
+                <div class="skill">
+                    <div class="skill-name">CSS</div>
+                    <div class="skill-bar"><div class="skill-fill" style="--level:75%;"></div></div>
+                </div>
+                <div class="skill">
+                    <div class="skill-name">JavaScript</div>
+                    <div class="skill-bar"><div class="skill-fill" style="--level:60%;"></div></div>
+                </div>
+                <div class="skill">
+                    <div class="skill-name">Python</div>
+                    <div class="skill-bar"><div class="skill-fill" style="--level:70%;"></div></div>
+                </div>
+            </section>
+
+            <section id="contact" class="card">
+                <h2>Kontakt</h2>
+                <div class="contact-item"><span class="icon">📍</span> ul. Wiślana 7, 00-950 Warszawa</div>
+                <div class="contact-item"><span class="icon">📞</span> +48 666 666 666</div>
+                <div class="contact-item"><span class="icon">📧</span> 
+                    <span id="email">smyrakjakub2@gmail.com</span> 
+                    <button id="copyBtn">Kopiuj</button>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p> © <span id="year"></span> Smyrak Jakub — Portfolio</p>
+        </footer>
+    </div>
+
+    <script>
+        // rok
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // kopiowanie maila
+        document.getElementById('copyBtn').addEventListener('click', () => {
+            const txt = document.getElementById('email').innerText;
+            navigator.clipboard.writeText(txt).then(()=>{ alert('Skopiowano adres: '+txt); });
+        });
+
+        // animacje kart przy scrollu
+        const cards = document.querySelectorAll(".card");
+        const skills = document.querySelectorAll(".skill-fill");
+        const showOnScroll = () => {
+            const trigger = window.innerHeight * 0.85;
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                if(cardTop < trigger){ card.classList.add("show"); }
+            });
+            skills.forEach(skill => {
+                const skillTop = skill.getBoundingClientRect().top;
+                if(skillTop < trigger){ skill.classList.add("show"); }
+            });
+        };
+        window.addEventListener("scroll", showOnScroll);
+        window.addEventListener("load", showOnScroll);
+
+        // pasek postępu scrolla
+        const progressBar = document.getElementById("progressBar");
+        window.addEventListener("scroll", () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            progressBar.style.width = scrollPercent + "%";
+        });
+    </script>
+</body>
+</html>
